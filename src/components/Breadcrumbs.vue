@@ -55,7 +55,7 @@ export interface BreadcrumbItem {
 					v-if="!item"
 					type="button"
 					aria-label="Show hidden breadcrumb items"
-					class="inline-flex size-6 shrink-0 items-center justify-center rounded text-text-faint hover:bg-bg-muted hover:text-text-primary focus-visible:outline-2 focus-visible:outline-ring"
+					class="inline-flex size-6 shrink-0 items-center justify-center rounded-xs text-text-faint hover:bg-bg-muted hover:text-text-primary focus-visible:outline-2 focus-visible:outline-ring"
 					@click="expanded = true"
 				>
 					<MoreHorizontal class="size-4" />

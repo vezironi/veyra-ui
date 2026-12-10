@@ -38,9 +38,9 @@ const sizes = {
 
 // Room on the right for the password toggle or the number stepper, sized to the field.
 const addons = {
-    sm: { padding: "pr-8", width: "w-6", icon: "size-3", radius: "rounded-r-[5px]" },
-    md: { padding: "pr-10", width: "w-7", icon: "size-3.5", radius: "rounded-r-[7px]" },
-    lg: { padding: "pr-11", width: "w-8", icon: "size-4", radius: "rounded-r-[7px]" },
+    sm: { padding: "pr-8", width: "w-6", icon: "size-3", radius: "rounded-r-[2.5px]" },
+    md: { padding: "pr-10", width: "w-7", icon: "size-3.5", radius: "rounded-r-[3.5px]" },
+    lg: { padding: "pr-11", width: "w-8", icon: "size-4", radius: "rounded-r-[3.5px]" },
 };
 
 const showPassword = ref(false);

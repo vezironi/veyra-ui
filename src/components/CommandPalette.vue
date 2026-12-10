@@ -142,7 +142,7 @@
 						@input="activeIndex = 0"
 					/>
 					<kbd
-						class="rounded border border-border px-1.5 py-0.5 text-[10px] text-text-faint"
+						class="rounded-xs border border-border px-1.5 py-0.5 text-[10px] text-text-faint"
 						>ESC</kbd
 					>
 				</div>

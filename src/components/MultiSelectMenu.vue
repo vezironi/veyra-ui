@@ -301,7 +301,7 @@ onBeforeUnmount(() => {
                     >
                         <span class="flex items-center gap-x-2">
                             <span
-                                class="flex shrink-0 items-center justify-center rounded border transition-colors"
+                                class="flex shrink-0 items-center justify-center rounded-xs border transition-colors"
                                 :class="[
                                     sizes[size].box,
                                     modelValue.includes(option.value)

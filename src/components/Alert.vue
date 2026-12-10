@@ -66,7 +66,7 @@ const activeColor = computed(() =>
             v-if="dismissible"
             type="button"
             aria-label="Close"
-            class="flex size-4 shrink-0 cursor-pointer items-center justify-center rounded text-text-faint transition-colors hover:text-text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+            class="flex size-4 shrink-0 cursor-pointer items-center justify-center rounded-xs text-text-faint transition-colors hover:text-text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
             @click="emit('close')"
         >
             <X class="size-3.5" />

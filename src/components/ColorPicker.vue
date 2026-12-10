@@ -427,7 +427,7 @@
 							:key="option"
 							type="button"
 							:aria-pressed="format === option"
-							class="rounded px-1.5 py-0.5 text-[9px] font-medium uppercase text-text-faint hover:text-text-primary"
+							class="rounded-xs px-1.5 py-0.5 text-[9px] font-medium uppercase text-text-faint hover:text-text-primary"
 							:class="{ 'bg-bg-muted text-text-primary': format === option }"
 							@click="format = option"
 						>

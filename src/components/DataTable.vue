@@ -233,14 +233,14 @@
 					type="button"
 					aria-label="Previous table page"
 					:disabled="page <= 1"
-					class="flex size-7 items-center justify-center rounded text-text-muted hover:bg-bg-muted disabled:opacity-40"
+					class="flex size-7 items-center justify-center rounded-xs text-text-muted hover:bg-bg-muted disabled:opacity-40"
 					@click="page--"
 				><ArrowLeft class="size-3.5" /></button>
 				<button
 					type="button"
 					aria-label="Next table page"
 					:disabled="page >= pageCount"
-					class="flex size-7 items-center justify-center rounded text-text-muted hover:bg-bg-muted disabled:opacity-40"
+					class="flex size-7 items-center justify-center rounded-xs text-text-muted hover:bg-bg-muted disabled:opacity-40"
 					@click="page++"
 				><ArrowRight class="size-3.5" /></button>
 			</div>

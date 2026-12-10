@@ -37,7 +37,7 @@ const model = defineModel<boolean>({ default: false });
         />
 
         <span
-            class="flex size-4 shrink-0 items-center justify-center rounded border transition-colors peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-ring"
+            class="flex size-4 shrink-0 items-center justify-center rounded-xs border transition-colors peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-ring"
             :class="model
                 ? 'border-inverse bg-inverse text-text-inverse'
                 : 'border-border bg-bg-surface group-hover:bg-bg-muted'"

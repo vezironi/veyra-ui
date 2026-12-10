@@ -150,7 +150,7 @@
 				<button
 					type="button"
 					:aria-label="`Remove ${file.name}`"
-					class="flex size-6 shrink-0 items-center justify-center rounded text-text-faint hover:bg-bg-muted hover:text-text-primary"
+					class="flex size-6 shrink-0 items-center justify-center rounded-xs text-text-faint hover:bg-bg-muted hover:text-text-primary"
 					@click="removeFile(file)"
 				>
 					<X class="size-3.5" />
