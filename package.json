@@ -36,7 +36,7 @@
     "./package.json": "./package.json"
   },
   "bin": {
-    "veyra-ui-mcp": "./mcp/server.js"
+    "veyra-ui-mcp": "mcp/server.js"
   },
   "files": [
     "dist",
