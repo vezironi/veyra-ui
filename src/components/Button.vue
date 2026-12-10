@@ -26,7 +26,7 @@ const variants = {
     primary: "border border-transparent bg-bg-muted text-text-primary hover:bg-bg-muted-hover active:bg-bg-muted-active",
     secondary: "text-text-primary hover:bg-bg-muted active:bg-bg-muted-hover",
     solid: "border border-inverse bg-inverse text-text-inverse hover:bg-inverse/90 active:bg-inverse/80",
-    outline: "border border-border text-text-primary hover:bg-bg-surface active:bg-bg-muted",
+    outline: "border border-border text-text-primary hover:bg-bg-muted active:bg-bg-muted-hover",
     danger: "border border-transparent bg-danger/10 text-danger hover:bg-danger/15 active:bg-danger/20",
     success: "border border-transparent bg-success/10 text-success hover:bg-success/15 active:bg-success/20",
     warning: "border border-transparent bg-warning/10 text-warning hover:bg-warning/15 active:bg-warning/20",

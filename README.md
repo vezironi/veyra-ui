@@ -41,7 +41,7 @@ Every component accepts a `class` prop. Its classes are merged with the componen
 
 ## Components
 
-Accordion, Alert, AnimatedNumber, Avatar, AvatarGroup, Badge, Breadcrumbs, Button, Calendar, Card, Checkbox, Combobox, CommandPalette, ColorPicker, DataTable, DatePicker, Drawer, DropdownMenu, EmptyState, FileUpload, Inputs, InteractionPrompt, Kbd, Modal, MultiSelectMenu, ObjectiveTracker, Pagination, Popover, Progress, RadioGroup, SelectMenu, Separator, ShopItem, Skeleton, Slider, Spinner, StatCard, Switch, Tabs, TargetList, Textarea, ThemeToggle, Toast, Toggle, Tooltip
+Accordion, Alert, AnimatedNumber, Avatar, AvatarGroup, Badge, Breadcrumbs, Button, Calendar, Card, Checkbox, CircularProgress, Collapsible, Combobox, CommandPalette, ColorPicker, ConfirmDialog, ContextMenu, DataTable, DatePicker, Drawer, DropdownMenu, EmptyState, FileUpload, HoverCard, InputOTP, Inputs, InteractionPrompt, InventoryGrid, ItemSlot, Kbd, Modal, MultiSelectMenu, ObjectiveTracker, Pagination, Popover, Progress, RadialMenu, RadioGroup, ScrollArea, SelectMenu, Separator, ShopItem, Skeleton, Slider, Spinner, StatCard, Switch, Tabs, TargetList, Textarea, ThemeToggle, Toast, Toggle, ToggleGroup, Tooltip
 
 ### Component highlights
 
@@ -49,7 +49,7 @@ Accordion, Alert, AnimatedNumber, Avatar, AvatarGroup, Badge, Breadcrumbs, Butto
 - **Forms and selection:** searchable Combobox, multi-select, DatePicker, and a redesigned ColorPicker with hex/RGB/HSL and opacity controls.
 - **Content and overlays:** sortable/selectable DataTable, drag-and-drop FileUpload, anchored Popover, side Drawer, Modal, and Toast feedback.
 - **Progress and controls:** determinate, striped, colored, and indeterminate Progress states, plus a Switch with a full-travel thumb.
-- **Task workflows:** InteractionPrompt with optional hold progress, ShopItem with stock and quantity totals, ObjectiveTracker with completion state, and TargetList with optional distance filtering.
+- **Task workflows:** InteractionPrompt with optional hold progress, ShopItem with stock and quantity totals, ObjectiveTracker with completion state, TargetList with optional distance filtering, InventoryGrid with drag-and-drop slots and weight, and RadialMenu for quick actions.
 
 The additions use the existing theme tokens, support `class` customization, and are shown in the local gallery. Exact props and emitted events are available from the component source and MCP reference tools.
 
@@ -75,7 +75,7 @@ const upload = ref(64);
 </template>
 ```
 
-The gallery also includes examples for `DataTable`, `FileUpload`, `Combobox`, `CommandPalette`, `DropdownMenu`, `Popover`, `Drawer`, `Toast`, and the game UI components `InteractionPrompt`, `ShopItem`, `ObjectiveTracker`, and `TargetList`.
+The gallery also includes examples for `DataTable`, `FileUpload`, `Combobox`, `CommandPalette`, `DropdownMenu`, `Popover`, `Drawer`, `Toast`, and the game UI components `InteractionPrompt`, `ShopItem`, `ObjectiveTracker`, `TargetList`, `InventoryGrid`, and `RadialMenu`.
 
 ## FiveM and RedM components
 

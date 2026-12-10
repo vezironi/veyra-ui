@@ -32,7 +32,7 @@
         lg: { overlap: "-space-x-2.5", chip: "size-12 text-base" },
     };
 
-    const chipClass = "relative inline-flex shrink-0 items-center justify-center rounded-full bg-bg-muted font-medium tabular-nums text-text-muted ring-2 ring-bg-base";
+    const chipClass = "relative inline-flex shrink-0 items-center justify-center rounded-full bg-bg-muted font-medium tabular-nums text-text-muted ring-2 ring-[var(--avatar-ring,var(--color-bg-surface))]";
 
     const limit = computed(() =>
         props.max !== undefined && Number.isFinite(props.max) ? Math.max(1, Math.floor(props.max)) : props.items.length,
@@ -57,7 +57,7 @@
                     :alt="item.alt ?? item.name"
                     :fallback="item.fallback"
                     :size="size"
-                    class="rounded-full ring-2 ring-bg-base"
+                    class="rounded-full ring-2 ring-[var(--avatar-ring,var(--color-bg-surface))]"
                 />
             </Tooltip>
 
@@ -67,7 +67,7 @@
                 :alt="item.alt ?? item.name"
                 :fallback="item.fallback"
                 :size="size"
-                class="rounded-full ring-2 ring-bg-base"
+                class="rounded-full ring-2 ring-[var(--avatar-ring,var(--color-bg-surface))]"
             />
         </template>
 

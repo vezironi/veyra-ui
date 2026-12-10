@@ -31,9 +31,11 @@
         lg: "size-12 text-base",
     };
 
+    // The badge ring fakes a cut-out, so it must match whatever the avatar sits on. It defaults to the
+    // surface color (cards, panels); set --avatar-ring on a parent for other backgrounds.
     const badgeVariants = {
         active: "bg-success",
-        inactive: "bg-zinc-500",
+        inactive: "bg-text-faint",
         busy: "bg-danger",
     };
 
@@ -67,7 +69,7 @@
                 <span
                     role="img"
                     :aria-label="badgeLabel ?? badgeLabels[badgeVariant]"
-                    class="size-3 rounded-full ring-2 ring-bg-base"
+                    class="size-3 rounded-full ring-2 ring-[var(--avatar-ring,var(--color-bg-surface))]"
                     :class="badgeVariants[badgeVariant]"
                 />
             </Tooltip>
@@ -75,7 +77,7 @@
                 v-else
                 role="img"
                 :aria-label="badgeLabel ?? badgeLabels[badgeVariant]"
-                class="size-3 rounded-full ring-2 ring-bg-base"
+                class="size-3 rounded-full ring-2 ring-[var(--avatar-ring,var(--color-bg-surface))]"
                 :class="badgeVariants[badgeVariant]"
             />
         </span>

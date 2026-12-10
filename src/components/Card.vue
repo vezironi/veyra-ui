@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import type { HTMLAttributes } from "vue";
+import type { Component, HTMLAttributes } from "vue";
 import { cn } from "../utils/cn";
 
 const props = withDefaults(
@@ -8,6 +8,8 @@ const props = withDefaults(
         size?: "sm" | "md" | "lg";
         title?: string;
         description?: string;
+        icon?: Component;
+        tone?: "default" | "info" | "success" | "warning" | "danger";
         image?: string;
         imageAlt?: string;
         imageFlush?: boolean;
@@ -18,6 +20,7 @@ const props = withDefaults(
     {
         variant: "default",
         size: "md",
+        tone: "default",
         imageAlt: "",
         imageFlush: false,
     },
@@ -25,27 +28,29 @@ const props = withDefaults(
 
 const sizes = {
     sm: {
-        padding: "p-3",
-        content: "px-3 pb-3",
+        padding: "p-3.5",
+        content: "px-3.5 pb-3.5",
         contentTop: "pt-1.5",
-        flushTop: "pt-3",
+        flushTop: "pt-3.5",
+        icon: "size-4",
         imageInset: "p-1.5",
         media: "w-32 h-20",
-        title: "text-xs",
-        description: "text-[11px]",
+        title: "text-sm",
+        description: "text-xs",
         body: "text-xs",
         meta: "text-[11px]",
         value: "text-sm",
     },
     md: {
-        padding: "p-4",
-        content: "px-4 pb-4",
+        padding: "p-[18px]",
+        content: "px-[18px] pb-[18px]",
         contentTop: "pt-2",
-        flushTop: "pt-4",
+        flushTop: "pt-[18px]",
+        icon: "size-[18px]",
         imageInset: "p-2",
         media: "w-44 h-28",
-        title: "text-sm",
-        description: "text-xs",
+        title: "text-base",
+        description: "text-sm",
         body: "text-sm",
         meta: "text-xs",
         value: "text-base",
@@ -55,14 +60,23 @@ const sizes = {
         content: "px-6 pb-6",
         contentTop: "pt-3",
         flushTop: "pt-6",
+        icon: "size-5",
         imageInset: "p-3",
         media: "w-56 h-36",
-        title: "text-base",
-        description: "text-sm",
+        title: "text-lg",
+        description: "text-base",
         body: "text-base",
         meta: "text-sm",
         value: "text-lg",
     },
+};
+
+const tones = {
+    default: "text-text-muted",
+    info: "text-info",
+    success: "text-success",
+    warning: "text-warning",
+    danger: "text-danger",
 };
 </script>
 
@@ -127,7 +141,7 @@ const sizes = {
                         <p v-if="title" class="font-semibold text-text-primary" :class="sizes[size].title">{{ title }}</p>
                         <slot name="badges" />
                     </div>
-                    <p v-if="description" class="text-text-faint" :class="sizes[size].description">{{ description }}</p>
+                    <p v-if="description" class="text-text-muted" :class="sizes[size].description">{{ description }}</p>
                 </div>
 
                 <div v-if="value" class="shrink-0 text-right">
@@ -157,13 +171,10 @@ const sizes = {
 
     <div
         v-else
-        :class="cn('group w-full flex flex-col rounded-2xl border border-border bg-bg-surface min-w-0 overflow-hidden', props.class)"
+        :class="cn('group w-full flex flex-col rounded-2xl border border-border bg-bg-surface text-text-primary min-w-0 overflow-hidden', props.class)"
     >
         <div v-if="image" class="shrink-0" :class="{ [sizes[size].imageInset]: !imageFlush }">
-            <div
-                class="overflow-hidden"
-                :class="imageFlush ? 'border-b border-border' : 'rounded-lg border border-border'"
-            >
+            <div class="overflow-hidden" :class="{ 'rounded-lg': !imageFlush }">
                 <img
                     :src="image"
                     :alt="imageAlt"
@@ -174,33 +185,37 @@ const sizes = {
         </div>
 
         <div
-            v-if="title || description || $slots.default || $slots.footer"
+            v-if="title || description || icon || $slots.default || $slots.footer"
             class="flex flex-1 flex-col"
             :class="image
-                ? ['gap-y-3', sizes[size].content, imageFlush ? sizes[size].flushTop : sizes[size].contentTop]
-                : 'divide-y divide-border'"
+                ? [sizes[size].content, imageFlush ? sizes[size].flushTop : sizes[size].contentTop]
+                : sizes[size].padding"
         >
-            <div
-                v-if="title || description"
-                class="flex flex-col gap-y-1"
-                :class="{ [sizes[size].padding]: !image }"
-            >
-                <p v-if="title" class="font-semibold text-text-primary" :class="sizes[size].title">{{ title }}</p>
-                <p v-if="description" class="text-text-faint" :class="sizes[size].description">{{ description }}</p>
+            <div v-if="title || icon" class="flex items-center gap-x-2.5">
+                <component :is="icon" v-if="icon" :class="cn('shrink-0', sizes[size].icon, tones[tone])" />
+                <h3 v-if="title" class="min-w-0 break-words font-semibold leading-snug" :class="sizes[size].title">{{ title }}</h3>
             </div>
+
+            <p
+                v-if="description"
+                class="leading-relaxed text-text-muted"
+                :class="[sizes[size].description, { 'mt-1': title || icon }]"
+            >
+                {{ description }}
+            </p>
 
             <div
                 v-if="$slots.default"
-                class="flex-1 text-text-muted"
-                :class="[sizes[size].body, { [sizes[size].padding]: !image }]"
+                class="flex-1 leading-relaxed text-text-muted"
+                :class="[sizes[size].body, { 'mt-2.5': title || icon || description }]"
             >
                 <slot />
             </div>
 
             <div
                 v-if="$slots.footer"
-                class="flex items-center gap-x-2"
-                :class="image ? 'justify-start' : ['justify-end', sizes[size].padding]"
+                class="flex flex-wrap items-center justify-end gap-2"
+                :class="{ 'mt-[18px]': title || icon || description || $slots.default }"
             >
                 <slot name="footer" />
             </div>
